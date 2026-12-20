@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #111111;
+  --color-paper: #ebebeb;
+  --color-paper-line: #d4d4d4;
+  --color-crimson: #e61923;
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-hand: "Caveat", cursive;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ececec;
+    color: #111111;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background-color: #ececec;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: #e61923;
+    color: #ffffff;
+  }
+}
+
+/* Crumpled off-white engineering grid paper background */
+.paper-grid-bg {
+  position: relative;
+  background-color: #ebebeb;
+  background-image:
+    linear-gradient(to right, rgba(160, 160, 160, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(160, 160, 160, 0.24) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.paper-grid-bg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("/images/paper-grid.jpg");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.42;
+  mix-blend-mode: multiply;
+}
+
+/* Tactile archival print film-grain overlay */
+.paper-grid-bg::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 35;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Refined thin scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #e5e5e5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #161616;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e61923;
+}
+
+/* Hide default cursor only when custom fine-pointer cursor is active */
+@media (pointer: fine) and (min-width: 768px) {
+  body {
+    cursor: auto;
+  }
+}
+
+/* Dark crumpled paper grain for the torn divider band */
+.torn-dark-bg {
+  background-color: #0d0d0f;
+  background-image:
+    radial-gradient(ellipse at 18% 40%, rgba(255, 255, 255, 0.045) 0%, transparent 55%),
+    radial-gradient(ellipse at 82% 65%, rgba(255, 255, 255, 0.035) 0%, transparent 50%),
+    linear-gradient(125deg, #0b0b0d 0%, #151518 45%, #0c0c0e 100%);
+}
+
+/* Handwritten signature ink reveal mask */
+.signature-text {
+  font-family: var(--font-hand);
+  letter-spacing: -0.01em;
+}
+
+/* Seamless infinite editorial marquee inside the torn black band */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.torn-band:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Slow ambient spin for editorial star bursts */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 22s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slow-spin {
+    animation: none;
+  }
+}
+
+/* Subtle zine sticker shadow + hover polish */
+.polaroid-card {
+  background: #fbfbfa;
+  box-shadow:
+    0 18px 36px -14px rgba(0, 0, 0, 0.28),
+    0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.35s ease;
+}
+
+.polaroid-card:hover {
+  box-shadow:
+    0 30px 56px -16px rgba(0, 0, 0, 0.36),
+    0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* Project zine card */
+.zine-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(4px);
+  border: 1.5px solid #161616;
+  box-shadow: 5px 5px 0px #161616;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease;
+}
+
+.zine-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0px #e61923;
+}
+
+/* Subtle paper cutout shadow for the hero centerpiece portrait */
+.cutout-shadow {
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.38));
+}
